@@ -1,6 +1,6 @@
 # Diseño de la red local del centro en Cisco Packet Tracer
 
-**1.º DAM · Sistemas Informáticos · Trabajo por parejas · 60 minutos**
+**1.º DAM · Sistemas Informáticos · Trabajo individual · 60 minutos**
 
 El centro Davante MEDAC Vandelvira quiere renovar su red cableada. Usad el plano facilitado en clase para decidir dónde colocar los switches, cómo conectar las aulas y cuántos puertos necesita cada zona. Entregaréis una maqueta en Cisco Packet Tracer que retomaréis en la próxima sesión para configurar el direccionamiento IP.
 
