@@ -1,0 +1,2593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="carbon">
+  <title>Cuestionario de repaso — Tema 10: Direcciones de red</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+
+      /* Shared semantic & state tokens */
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --on-positive-container: #0e4f21;
+      --warning: #8e6a00;
+      --warning-container: #fcf4d6;
+      --on-warning-container: #4d3800;
+      --error-container: #fff1f1;
+      --on-error-container: #750e13;
+      --primary-hover: color-mix(in srgb, var(--primary), var(--on-surface) 25%);
+      --secondary-hover: color-mix(in srgb, var(--primary-container), var(--background) 40%);
+      --focus: #0f62fe;
+      --indicator-positive: 2px solid var(--tertiary);
+      --indicator-error: 2px solid var(--error);
+      --indicator-warning: 3px solid var(--warning);
+      --rule-strong: 1px solid var(--on-surface);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Typography helpers */
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .mono-code {
+      font-family: var(--font-label);
+      font-size: 0.9em;
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      padding: 0.1em 0.35em;
+    }
+
+    /* Header */
+    .doc-header {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .doc-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    .tag-pill--neutral {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .tag-pill--ok {
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .tag-pill--err {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .tag-pill--warn {
+      background-color: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    .doc-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: 0;
+      color: var(--on-surface);
+    }
+    .doc-title strong {
+      font-weight: 600;
+    }
+
+    .doc-subtitle {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* KPI / Summary tiles */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-tile {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .kpi-tile--lead {
+      border-bottom: var(--indicator);
+    }
+
+    .kpi-tile--ok {
+      border-bottom: var(--indicator-positive);
+    }
+
+    .kpi-tile--err {
+      border-bottom: var(--indicator-error);
+    }
+
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-helper {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Student data bar */
+    .student-panel {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .student-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .section-heading {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .student-form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .field-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 0;
+      border-bottom: var(--field-rule);
+      border-radius: 0;
+      font-size: var(--body-size);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .field-input:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .field-input:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: -2px;
+      background-color: var(--background);
+    }
+
+    .field-input--error {
+      border-bottom: var(--indicator-error);
+    }
+
+    /* Main asymmetric workspace: 8 + 4 equivalent */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .main-column {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .side-column {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Results banner (shown after grading) */
+    .results-panel {
+      background-color: var(--surface-container);
+      padding: var(--space-lg);
+      border-left: 3px solid var(--primary);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .results-panel--ok {
+      border-left-color: var(--tertiary);
+    }
+
+    .results-panel--warn {
+      border-left-color: var(--error);
+    }
+
+    .results-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+    }
+
+    .results-score-big {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 2.25rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .results-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Card container query for breakdown table/cards */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .breakdown-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      background-color: var(--background);
+    }
+
+    .breakdown-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      border-bottom: var(--rule);
+    }
+
+    .breakdown-table th.num,
+    .breakdown-table td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .breakdown-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      color: var(--on-surface);
+    }
+
+    .breakdown-table tbody tr:nth-child(even) {
+      background-color: var(--surface-container-low);
+    }
+
+    @container (max-width: 460px) {
+      .breakdown-table th:nth-child(2),
+      .breakdown-table td:nth-child(2) {
+        display: none;
+      }
+    }
+
+    /* Filter tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      border-bottom: var(--rule);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .tab-btn:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    .tab-btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: -2px;
+    }
+
+    /* Question list & cards */
+    .questions-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .question-block {
+      background-color: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      border-left: 3px solid transparent;
+    }
+
+    .question-block--answered {
+      border-left-color: var(--primary);
+    }
+
+    .question-block--correct {
+      border-left-color: var(--tertiary);
+    }
+
+    .question-block--wrong {
+      border-left-color: var(--error);
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .question-num-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .question-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+    }
+
+    .question-prompt {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--on-surface);
+    }
+
+    .options-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: start;
+      gap: var(--space-sm);
+      padding: 0.75rem var(--space-md);
+      min-height: 44px;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid transparent;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-card:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .option-card--disabled {
+      cursor: default;
+    }
+    .option-card--disabled:hover {
+      background-color: var(--background);
+    }
+
+    .option-card--selected {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      border-left: 3px solid var(--primary);
+    }
+    .option-card--selected:hover {
+      background-color: var(--primary-container);
+    }
+
+    .option-card--correct {
+      background-color: var(--positive-container);
+      border-color: var(--tertiary);
+      border-left: 3px solid var(--tertiary);
+    }
+    .option-card--correct:hover {
+      background-color: var(--positive-container);
+    }
+
+    .option-card--wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      border-left: 3px solid var(--error);
+    }
+    .option-card--wrong:hover {
+      background-color: var(--error-container);
+    }
+
+    .option-radio {
+      margin: 0.25rem 0 0 0;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .option-card:has(.option-radio:focus-visible) {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .option-text {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: baseline;
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.45;
+    }
+
+    .option-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    .option-card--selected .option-letter,
+    .option-card--correct .option-letter,
+    .option-card--wrong .option-letter {
+      color: var(--on-surface);
+    }
+
+    .option-state-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      white-space: nowrap;
+      align-self: center;
+    }
+
+    .option-state-tag--ok {
+      color: var(--on-positive-container);
+    }
+
+    .option-state-tag--err {
+      color: var(--on-error-container);
+    }
+
+    .explanation-box {
+      background-color: var(--background);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .explanation-box--ok {
+      border-left-color: var(--tertiary);
+    }
+
+    .explanation-box--err {
+      border-left-color: var(--error);
+    }
+
+    /* Side column panels */
+    .side-layer {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .side-layer-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .side-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: var(--surface-container-high);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .nav-cell {
+      height: 44px;
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-cell:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .nav-cell:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .nav-cell--answered {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      border-bottom: var(--indicator);
+    }
+
+    .nav-cell--correct {
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--tertiary);
+      border-bottom: var(--indicator-positive);
+    }
+
+    .nav-cell--wrong {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+      border-bottom: var(--indicator-error);
+    }
+
+    /* Buttons (Carbon: square corners, 48px primary, left-aligned label) */
+    .btn-stack {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 400;
+      text-align: left;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn--compact {
+      min-height: 40px;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn--primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn--primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+
+    .btn--secondary {
+      background-color: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn--secondary:hover:not(:disabled) {
+      background-color: var(--secondary-hover);
+    }
+
+    .btn--ghost {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn--ghost:hover:not(:disabled) {
+      background-color: var(--outline-variant);
+    }
+
+    .btn--danger-ghost {
+      background-color: var(--background);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+    .btn--danger-ghost:hover:not(:disabled) {
+      background-color: var(--error-container);
+    }
+
+    /* Inline notification strips */
+    .notice-strip {
+      background-color: var(--background);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .notice-strip--warn {
+      border-left-color: var(--warning);
+      background-color: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    .notice-strip--ok {
+      border-left-color: var(--tertiary);
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .notice-strip--err {
+      border-left-color: var(--error);
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .legend-list {
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 14px;
+      border: 1px solid var(--outline-variant);
+      flex-shrink: 0;
+    }
+
+    .legend-swatch--answered {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .legend-swatch--ok {
+      background-color: var(--positive-container);
+      border-color: var(--tertiary);
+    }
+
+    .legend-swatch--err {
+      background-color: var(--error-container);
+      border-color: var(--error);
+    }
+
+    .empty-state {
+      background-color: var(--surface-container);
+      padding: var(--space-xl) var(--space-lg);
+      border-left: 3px solid var(--outline);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .doc-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .bottom-cta-bar {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-top: var(--indicator);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Dedicated print sheet (hidden on screen, shown in @media print) */
+    #print-sheet {
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .student-form-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .kpi-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .student-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .question-block {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 15mm;
+      }
+      body {
+        background-color: var(--background);
+        color: var(--on-surface);
+        font-size: 10pt;
+      }
+      .page-grid {
+        display: none !important;
+      }
+      #print-sheet {
+        display: block !important;
+        color: var(--on-surface);
+        font-family: var(--font-body);
+      }
+      .print-header {
+        border-bottom: 2px solid var(--primary);
+        padding-bottom: 8pt;
+        margin-bottom: 12pt;
+      }
+      .print-kicker {
+        font-family: var(--font-label);
+        font-size: 8pt;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--on-surface-variant);
+      }
+      .print-title {
+        margin: 4pt 0 2pt 0;
+        font-size: 16pt;
+        font-weight: 600;
+      }
+      .print-meta-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6pt 14pt;
+        background-color: var(--surface-container);
+        padding: 8pt 10pt;
+        margin-bottom: 12pt;
+        font-size: 9.5pt;
+      }
+      .print-score-box {
+        border: 1px solid var(--outline-variant);
+        border-left: 3px solid var(--primary);
+        padding: 8pt 10pt;
+        margin-bottom: 14pt;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12pt;
+      }
+      .print-score-main {
+        font-family: var(--font-label);
+        font-size: 15pt;
+        font-weight: 600;
+      }
+      .print-q-item {
+        border-bottom: 1px solid var(--outline-variant);
+        padding: 7pt 0;
+        break-inside: avoid;
+      }
+      .print-q-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 8pt;
+        font-weight: 600;
+        margin-bottom: 3pt;
+      }
+      .print-status-ok {
+        color: var(--tertiary);
+        font-family: var(--font-label);
+        font-size: 8.5pt;
+      }
+      .print-status-err {
+        color: var(--error);
+        font-family: var(--font-label);
+        font-size: 8.5pt;
+      }
+      .print-status-blank {
+        color: var(--on-surface-variant);
+        font-family: var(--font-label);
+        font-size: 8.5pt;
+      }
+      .print-ans-line {
+        font-size: 9pt;
+        margin: 2pt 0;
+      }
+      .print-just {
+        font-size: 8.5pt;
+        color: var(--on-surface-variant);
+        margin-top: 2pt;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="doc-header">
+      <div class="doc-kicker-row">
+        <span class="mono-label">Sistemas Informáticos · Evaluación de repaso</span>
+        <span class="tag-pill">Tema 10 · Direcciones de red</span>
+        <span class="tag-pill tag-pill--neutral" id="header-status-pill">En curso</span>
+      </div>
+      <h1 class="doc-title">Cuestionario tipo test — <strong>Tema 10: Direcciones de red</strong></h1>
+      <p class="doc-subtitle">
+        15 preguntas con cuatro opciones de respuesta y una única opción válida. Marca tus respuestas, corrige el cuestionario al finalizar y descarga tu documento PDF con los resultados listo para entregar.
+      </p>
+    </header>
+
+    <section class="kpi-strip" aria-label="Resumen de progreso">
+      <div class="kpi-tile kpi-tile--lead" id="kpi-progress-tile">
+        <span class="mono-label">Progreso</span>
+        <span class="kpi-value" id="kpi-answered">0 / 15</span>
+        <span class="kpi-helper" id="kpi-answered-helper">15 preguntas pendientes</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="mono-label">Completado</span>
+        <span class="kpi-value" id="kpi-percent">0 %</span>
+        <span class="kpi-helper">Avance del cuestionario</span>
+      </div>
+      <div class="kpi-tile" id="kpi-grade-tile">
+        <span class="mono-label">Calificación</span>
+        <span class="kpi-value" id="kpi-grade">—</span>
+        <span class="kpi-helper" id="kpi-grade-helper">Pendiente de corrección</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="mono-label">Aciertos / Fallos</span>
+        <span class="kpi-value" id="kpi-hits">—</span>
+        <span class="kpi-helper" id="kpi-hits-helper">Sin corregir</span>
+      </div>
+    </section>
+
+    <section class="student-panel" aria-labelledby="student-panel-title">
+      <div class="student-panel-head">
+        <h2 class="section-heading" id="student-panel-title">Datos del alumno/a para el informe PDF</h2>
+        <span class="mono-label">Cabecera del entregable</span>
+      </div>
+      <div class="student-form-grid">
+        <div class="field-group">
+          <label class="field-label" for="student-name">Nombre y apellidos</label>
+          <input class="field-input" type="text" id="student-name" autocomplete="name" placeholder="Ej.: Lucía Fernández Gómez" oninput="handleStudentInfoChange()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="student-group">Grupo / Ciclo formativo</label>
+          <input class="field-input" type="text" id="student-group" placeholder="Ej.: 1º ASIR / DAM / DAW" oninput="handleStudentInfoChange()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="student-date">Fecha</label>
+          <input class="field-input" type="date" id="student-date" oninput="handleStudentInfoChange()">
+        </div>
+      </div>
+      <div class="notice-strip hidden" id="student-notice" role="status"></div>
+    </section>
+
+    <div class="workspace-grid">
+      <main class="main-column">
+        <!-- Results summary panel (visible after grading) -->
+        <section class="results-panel hidden" id="results-panel" aria-labelledby="results-title">
+          <div class="results-top">
+            <div>
+              <span class="mono-label">Resultado final del cuestionario</span>
+              <h2 class="section-heading" id="results-title">Informe de evaluación</h2>
+            </div>
+            <div>
+              <div class="results-score-big" id="results-score-big">0,00 / 10</div>
+              <span class="mono-label" id="results-qualitative">Pendiente</span>
+            </div>
+          </div>
+
+          <div class="results-actions-row">
+            <button type="button" class="btn btn--primary" id="btn-download-pdf-top" onclick="generateAndDownloadPdf()">
+              <span>Descargar PDF listo para enviar</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+            <button type="button" class="btn btn--secondary" onclick="printPdfReport()">
+              <span>Imprimir / Guardar como PDF</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            </button>
+          </div>
+
+          <div class="notice-strip hidden" id="pdf-status-top" role="status"></div>
+
+          <div class="card-wrapper">
+            <table class="breakdown-table" aria-label="Desglose de resultados por bloque temático">
+              <thead>
+                <tr>
+                  <th>Bloque del Tema 10</th>
+                  <th>Preguntas</th>
+                  <th class="num">Aciertos</th>
+                  <th class="num">Rendimiento</th>
+                </tr>
+              </thead>
+              <tbody id="breakdown-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Filter tabs -->
+        <div class="tabs-bar" role="tablist" aria-label="Filtrar preguntas">
+          <button type="button" class="tab-btn" role="tab" id="tab-all" aria-selected="true" onclick="setFilter('all')">
+            Todas (<span id="count-all">15</span>)
+          </button>
+          <button type="button" class="tab-btn" role="tab" id="tab-unanswered" aria-selected="false" onclick="setFilter('unanswered')">
+            Sin responder (<span id="count-unanswered">15</span>)
+          </button>
+          <button type="button" class="tab-btn hidden" role="tab" id="tab-wrong" aria-selected="false" onclick="setFilter('wrong')">
+            Falladas / En blanco (<span id="count-wrong">0</span>)
+          </button>
+        </div>
+
+        <!-- 15 Questions Container -->
+        <div class="questions-list" id="questions-container"></div>
+
+        <!-- Bottom finish bar -->
+        <div class="bottom-cta-bar" id="bottom-cta-bar">
+          <div>
+            <strong id="bottom-status-title">¿Has completado las 15 preguntas?</strong>
+            <div class="kpi-helper" id="bottom-status-desc">Pulsa en «Finalizar y corregir» para obtener tu nota y habilitar la descarga en PDF.</div>
+          </div>
+          <div class="results-actions-row">
+            <button type="button" class="btn btn--primary" id="btn-submit-bottom" onclick="handleFinishAttempt(this)">
+              <span>Finalizar y corregir</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <button type="button" class="btn btn--primary hidden" id="btn-pdf-bottom" onclick="generateAndDownloadPdf()">
+              <span>Descargar PDF (.pdf)</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="side-column" aria-label="Panel de navegación y acciones">
+        <div class="side-layer">
+          <div class="side-layer-head">
+            <h2 class="side-title">Mapa de preguntas</h2>
+            <span class="mono-label" id="side-progress-label">0 / 15</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="side-progress-bar"></div>
+          </div>
+          <div class="nav-grid" id="nav-grid"></div>
+          <div class="legend-list" aria-label="Leyenda del mapa">
+            <div class="legend-item">
+              <span class="legend-swatch"></span>
+              <span>Pendiente de responder</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch legend-swatch--answered"></span>
+              <span>Respuesta marcada</span>
+            </div>
+            <div class="legend-item hidden" id="legend-graded-ok">
+              <span class="legend-swatch legend-swatch--ok"></span>
+              <span>Respuesta correcta</span>
+            </div>
+            <div class="legend-item hidden" id="legend-graded-err">
+              <span class="legend-swatch legend-swatch--err"></span>
+              <span>Incorrecta o en blanco</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-layer">
+          <div class="side-layer-head">
+            <h2 class="side-title">Corrección y entrega</h2>
+            <span class="mono-label">PDF</span>
+          </div>
+          <div class="btn-stack">
+            <button type="button" class="btn btn--primary" id="btn-submit-side" onclick="handleFinishAttempt(this)">
+              <span>Finalizar y corregir</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <button type="button" class="btn btn--secondary" id="btn-pdf-side" onclick="generateAndDownloadPdf()" disabled>
+              <span>Generar y descargar PDF</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+            <button type="button" class="btn btn--ghost btn--compact" id="btn-print-side" onclick="printPdfReport()" disabled>
+              <span>Imprimir / Guardar como PDF</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            </button>
+            <button type="button" class="btn btn--danger-ghost btn--compact" id="btn-reset-side" onclick="handleResetQuiz(this)">
+              <span>Reiniciar cuestionario</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            </button>
+          </div>
+          <div class="notice-strip hidden" id="side-notice" role="status"></div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="doc-footer">
+      <span>Fuente de contenidos: Sistemas Informáticos — Tema 10: Direcciones de red (MEDAC).</span>
+      <span>Tus respuestas se guardan automáticamente en la sesión actual.</span>
+    </footer>
+  </div>
+
+  <!-- Dedicated printable A4 report sheet -->
+  <section id="print-sheet" aria-label="Documento imprimible de resultados"></section>
+
+  <api-shim></api-shim>
+  <script>
+    const QUESTIONS = [
+      {
+        id: 1,
+        block: `Bloque I · Fundamentos IPv4`,
+        prompt: `¿En qué capa del modelo de red opera el protocolo IP y qué dos características fundamentales lo definen?`,
+        options: [
+          `Capa 3 (nivel de red); es no orientado a conexión y no fiable.`,
+          `Capa 2 (nivel de enlace); es orientado a conexión y fiable.`,
+          `Capa 3 (nivel de red); es orientado a conexión y garantiza la entrega sin pérdidas.`,
+          `Capa 4 (nivel de transporte); es no orientado a conexión y fiable.`
+        ],
+        correct: 0,
+        explanation: `El protocolo IP opera en el nivel de red (capa 3) y se caracteriza por ser no orientado a conexión (cada paquete puede viajar por distintos caminos) y no fiable (los paquetes pueden perderse o dañarse).`
+      },
+      {
+        id: 2,
+        block: `Bloque I · Fundamentos IPv4`,
+        prompt: `¿Cuántos bits conforman una dirección IPv4 y cómo se agrupan en su representación decimal habitual?`,
+        options: [
+          `16 bits divididos en dos grupos de 8 bits separados por dos puntos.`,
+          `32 bits en binario mostrados como cuatro octetos (grupos de 8 bits) separados por puntos.`,
+          `48 bits agrupados en seis parejas hexadecimales separadas por dos puntos.`,
+          `128 bits divididos en ocho secciones de cuatro dígitos hexadecimales.`
+        ],
+        correct: 1,
+        explanation: `Las direcciones IPv4 son secuencias de 32 bits en binario que se representan en decimal separadas por puntos en cuatro octetos de 8 bits cada uno.`
+      },
+      {
+        id: 3,
+        block: `Bloque I · Fundamentos IPv4`,
+        prompt: `Dentro del rango de direcciones asignado a una red IP, ¿qué dirección corresponde a la última dirección del rango y cuál es su función?`,
+        options: [
+          `Dirección de red; identifica de forma general al rango de la red.`,
+          `Dirección de host; identifica exclusivamente al último equipo conectado.`,
+          `Dirección de broadcast; sirve para enviar datos a todos los equipos (host) de la red al mismo tiempo.`,
+          `Dirección de puerta de enlace; redirige todos los paquetes hacia la dirección de loopback.`
+        ],
+        correct: 2,
+        explanation: `En un rango IP, la primera dirección es la dirección de red, las intermedias son direcciones de host y la última es la dirección de broadcast, usada para enviar datos simultáneamente a todos los hosts.`
+      },
+      {
+        id: 4,
+        block: `Bloque II · Conversión decimal ↔ binario`,
+        prompt: `Al convertir la dirección IPv4 decimal 192.168.10.10 a binario mediante divisiones sucesivas entre 2, ¿qué resultado se obtiene?`,
+        options: [
+          `11000000.10101000.00001010.00001010`,
+          `11000000.10101000.00010100.00010100`,
+          `10101100.10101000.00001010.00001010`,
+          `11000000.10100101.00001010.00001010`
+        ],
+        correct: 0,
+        explanation: `Según el Caso práctico 1: 192 = 11000000, 168 = 10101000 y 10 = 00001010 en octetos de 8 bits, dando 11000000.10101000.00001010.00001010.`
+      },
+      {
+        id: 5,
+        block: `Bloque II · Conversión decimal ↔ binario`,
+        prompt: `Aplicando el Teorema Fundamental de la Numeración (suma de potencias de 2), ¿a qué dirección IPv4 decimal equivale el binario 11010001.10100101.11001000.11100101?`,
+        options: [
+          `172.16.18.183`,
+          `209.165.200.229`,
+          `209.168.200.225`,
+          `225.165.192.229`
+        ],
+        correct: 1,
+        explanation: `Sumando los pesos (128, 64, 32, 16, 8, 4, 2, 1) donde hay un 1 en cada octeto: 11010001 = 209, 10100101 = 165, 11001000 = 200 y 11100101 = 229.`
+      },
+      {
+        id: 6,
+        block: `Bloque III · Clases, máscaras y restricciones`,
+        prompt: `En el direccionamiento IPv4 con clases, ¿por qué bits comienza el primer octeto de una dirección de Tipo B y cómo se distribuyen su parte de red (R) y su parte de host (H)?`,
+        options: [
+          `Comienza por 0 y su estructura es R.H.H.H (redes WAN).`,
+          `Comienza por 10 y su estructura es R.R.H.H (redes MAN).`,
+          `Comienza por 110 y su estructura es R.R.R.H (redes LAN).`,
+          `Comienza por 1110 y todos sus octetos son R.R.R.R.`
+        ],
+        correct: 1,
+        explanation: `En las direcciones de Tipo B el primer octeto comienza por 10, los dos primeros octetos identifican la red y los dos últimos al host (R.R.H.H), empleándose en redes de extensión media (MAN).`
+      },
+      {
+        id: 7,
+        block: `Bloque III · Clases, máscaras y restricciones`,
+        prompt: `De acuerdo con los rangos de direcciones IPv4, ¿a qué tipo pertenece una dirección comprendida entre 192.0.0.0 y 223.255.255.255?`,
+        options: [
+          `Tipo A (redes de gran extensión WAN).`,
+          `Tipo B (redes de extensión media MAN).`,
+          `Tipo C (redes locales LAN).`,
+          `Tipo E (redes dedicadas a investigación).`
+        ],
+        correct: 2,
+        explanation: `El rango decimal de 192.0.0.0 a 223.255.255.255 (primer octeto iniciado en 110) corresponde al Tipo C, utilizado habitualmente en redes locales (LAN).`
+      },
+      {
+        id: 8,
+        block: `Bloque III · Clases, máscaras y restricciones`,
+        prompt: `¿Para qué se emplean las direcciones de Tipo D (224.0.0.0 a 239.255.255.255) y cómo se llama la técnica que une varios bloques de clase para formar una superred ante el agotamiento de clases A y B?`,
+        options: [
+          `Investigación; la técnica se denomina tunelización.`,
+          `Multidifusión (reenvío global de mensajes dentro de redes); la técnica se denomina supernetting.`,
+          `Redes locales (LAN); la técnica se denomina DHCP.`,
+          `Circuito cerrado (loopback); la técnica se denomina pila dual.`
+        ],
+        correct: 1,
+        explanation: `Las direcciones de Tipo D se utilizan para multidifusión (reenvío global de mensajes), mientras que la unión de varios bloques de clase para crear una superred se denomina supernetting.`
+      },
+      {
+        id: 9,
+        block: `Bloque III · Clases, máscaras y restricciones`,
+        prompt: `En una máscara de red IPv4, ¿qué indica un bit con valor 1 y cuál es la máscara decimal correspondiente a una dirección de Tipo C?`,
+        options: [
+          `Indica un bit dedicado a host; la máscara de Tipo C es 255.0.0.0.`,
+          `Indica un bit dedicado a red; la máscara de Tipo C es 255.255.0.0.`,
+          `Indica un bit dedicado a red; la máscara de Tipo C es 255.255.255.0.`,
+          `Indica un bit reservado para difusión; la máscara de Tipo C es 255.255.255.255.`
+        ],
+        correct: 2,
+        explanation: `En la máscara de red se indica un 1 en los bits dedicados a red y un 0 en los de host. Como el Tipo C dedica tres octetos a red, su máscara es 255.255.255.0.`
+      },
+      {
+        id: 10,
+        block: `Bloque III · Clases, máscaras y restricciones`,
+        prompt: `Según las restricciones del direccionamiento IPv4, ¿para qué está reservado el rango 127.0.0.0–127.255.255.255?`,
+        options: [
+          `Dirección de encaminamiento por defecto.`,
+          `Dirección de loopback o de circuito cerrado (representa nuestro propio dispositivo).`,
+          `Registro oficial de direcciones IPv4 de IANA.`,
+          `Pruebas de comunicaciones entre redes independientes.`
+        ],
+        correct: 1,
+        explanation: `El rango 127.0.0.0–127.255.255.255 se reserva para la dirección de loopback o circuito cerrado, que hace referencia al propio equipo.`
+      },
+      {
+        id: 11,
+        block: `Bloque III · Clases, máscaras y restricciones`,
+        prompt: `¿Cuál de los siguientes rangos está reservado para direcciones privadas de Tipo B y qué diferencia a una IP privada de una pública en una LAN?`,
+        options: [
+          `10.0.0.0 a 10.255.255.255; cada dispositivo de la LAN sale a Internet directamente con su IP privada.`,
+          `172.16.0.0 a 172.31.255.255; los dispositivos de la LAN tienen su propia IP privada y comparten la IP pública del rúter para comunicarse con Internet.`,
+          `192.168.0.0 a 192.168.255.255; la IP privada se asigna únicamente al rúter del proveedor ISP.`,
+          `172.0.0.0 a 172.255.255.255; las direcciones privadas son fijas por fabricante y las públicas corresponden a la capa 2.`
+        ],
+        correct: 1,
+        explanation: `El rango privado de Tipo B va de 172.16.0.0 a 172.31.255.255. Dentro de una LAN cada equipo recibe una IP privada y todos comparten la única IP pública del rúter hacia el exterior.`
+      },
+      {
+        id: 12,
+        block: `Bloque IV · Dirección física (MAC)`,
+        prompt: `Respecto a la dirección física o MAC (capa 2 o nivel de enlace), ¿cuántos bits tiene, cómo se representa habitualmente y qué identifican sus tres primeras parejas de dígitos?`,
+        options: [
+          `32 bits en decimal; las tres primeras parejas identifican la subred local.`,
+          `48 bits en 12 dígitos hexadecimales separados por «:» en seis pares; las tres primeras parejas identifican al fabricante de la tarjeta de red.`,
+          `48 bits en binario; las tres primeras parejas identifican al proveedor de Internet (ISP).`,
+          `64 bits en hexadecimal; las tres primeras parejas identifican de forma unívoca al dispositivo concreto.`
+        ],
+        correct: 1,
+        explanation: `La dirección MAC consta de 48 bits representados en 12 dígitos hexadecimales agrupados en seis parejas separadas por «:». Las tres primeras identifican al fabricante y las tres últimas al dispositivo concreto.`
+      },
+      {
+        id: 13,
+        block: `Bloque V · IPv6 y transición`,
+        prompt: `¿Cuál es la longitud de una dirección IPv6 y qué regla debe respetarse al abreviar grupos consecutivos de ceros con «::»?`,
+        options: [
+          `64 bits (8 bytes); se puede usar «::» en todos los grupos de ceros que aparezcan.`,
+          `128 bits (16 bytes en ocho secciones hexadecimales); si hay más de un grupo de ceros consecutivos, solo se permite comprimir uno de ellos con «::».`,
+          `128 bits; se eliminan los ceros a la derecha de cada grupo y nunca los de la izquierda.`,
+          `32 bytes; no está permitido abreviar ningún grupo de ceros en notación hexadecimal.`
+        ],
+        correct: 1,
+        explanation: `Las direcciones IPv6 tienen 128 bits (16 bytes en 8 grupos de 4 dígitos hexadecimales). Además de eliminar ceros a la izquierda, si existen varios bloques de ceros consecutivos solo puede comprimirse uno con «::» para evitar ambigüedad.`
+      },
+      {
+        id: 14,
+        block: `Bloque V · IPv6 y transición`,
+        prompt: `En IPv6, ¿cómo se entregan los paquetes enviados a una dirección anycast y qué representa la dirección reservada ::1/128?`,
+        options: [
+          `Se entregan a todos los miembros del grupo; ::1/128 es la dirección sin especificar.`,
+          `Se entregan únicamente al miembro más cercano de un grupo anycast; ::1/128 es la dirección de loopback.`,
+          `Se entregan a un único nodo geográfico fijo; ::1/128 es la dirección de broadcast global.`,
+          `Se entregan al enrutador con mayor tráfico; ::1/128 se utiliza para redes locales privadas.`
+        ],
+        correct: 1,
+        explanation: `Aunque identifica a múltiples interfaces, una dirección anycast entrega el paquete solo al miembro más cercano del grupo (usado en BGP o enrutadores ISP). Por su parte, ::1/128 es la dirección reservada de loopback en IPv6.`
+      },
+      {
+        id: 15,
+        block: `Bloque V · IPv6 y transición`,
+        prompt: `¿En qué consiste el mecanismo de transición IPv4-IPv6 denominado tunelización?`,
+        options: [
+          `Ejecutar simultáneamente las pilas de protocolos IPv4 e IPv6 en la misma estación consultando al DNS.`,
+          `Traducir las cabeceras de red, transporte o aplicación para comunicar directamente un host IPv4 con uno IPv6.`,
+          `Permitir que dos dispositivos IPv6 se comuniquen a través de una región IPv4 encapsulando el paquete IPv6 dentro de un paquete IPv4 al entrar y extrayéndolo al salir.`,
+          `Agrupar varias direcciones IPv4 privadas mediante supernetting para evitar usar IPv6.`
+        ],
+        correct: 2,
+        explanation: `La tunelización se emplea cuando dos dispositivos IPv6 deben atravesar una red IPv4: el paquete IPv6 se encapsula dentro de un paquete IPv4 al entrar en esa región y se extrae al abandonarla.`
+      }
+    ];
+
+    const LETTERS = [`A`, `B`, `C`, `D`];
+
+    const appState = {
+      studentName: ``,
+      studentGroup: ``,
+      studentDate: ``,
+      answers: {},
+      submitted: false,
+      submittedAt: ``,
+      activeFilter: `all`
+    };
+
+    function getTodayIsoDate() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, `0`);
+      const d = String(now.getDate()).padStart(2, `0`);
+      return `${y}-${m}-${d}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function computeStats() {
+      let answeredCount = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+      let blankCount = 0;
+
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const q = QUESTIONS[i];
+        const chosen = appState.answers[q.id];
+        if (chosen === undefined || chosen === null) {
+          blankCount++;
+        } else {
+          answeredCount++;
+          if (chosen === q.correct) {
+            correctCount++;
+          } else {
+            wrongCount++;
+          }
+        }
+      }
+
+      const percentAnswered = Math.round((answeredCount / QUESTIONS.length) * 100);
+      const score10 = (correctCount / QUESTIONS.length) * 10;
+      const percentScore = Math.round((correctCount / QUESTIONS.length) * 100);
+
+      let qualitative = `Pendiente`;
+      if (appState.submitted) {
+        if (score10 >= 9) qualitative = `Sobresaliente`;
+        else if (score10 >= 7) qualitative = `Notable`;
+        else if (score10 >= 6) qualitative = `Bien`;
+        else if (score10 >= 5) qualitative = `Suficiente`;
+        else qualitative = `Necesita repasar`;
+      }
+
+      return {
+        answeredCount,
+        correctCount,
+        wrongCount,
+        blankCount,
+        percentAnswered,
+        score10,
+        percentScore,
+        qualitative
+      };
+    }
+
+    function computeBlockBreakdown() {
+      const blocks = [];
+      const byName = {};
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const q = QUESTIONS[i];
+        if (!byName[q.block]) {
+          byName[q.block] = {
+            name: q.block,
+            ids: [],
+            correct: 0,
+            total: 0
+          };
+          blocks.push(byName[q.block]);
+        }
+        const entry = byName[q.block];
+        entry.ids.push(q.id);
+        entry.total++;
+        if (appState.answers[q.id] === q.correct) {
+          entry.correct++;
+        }
+      }
+      return blocks;
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            studentName: appState.studentName,
+            studentGroup: appState.studentGroup,
+            studentDate: appState.studentDate,
+            answers: appState.answers,
+            submitted: appState.submitted,
+            submittedAt: appState.submittedAt,
+            activeFilter: appState.activeFilter
+          });
+        }
+      } catch (err) {
+        // Ignore transient persistence errors silently without breaking interaction
+      }
+    }
+
+    function handleStudentInfoChange() {
+      const nameEl = document.getElementById(`student-name`);
+      const groupEl = document.getElementById(`student-group`);
+      const dateEl = document.getElementById(`student-date`);
+      if (nameEl) appState.studentName = nameEl.value;
+      if (groupEl) appState.studentGroup = groupEl.value;
+      if (dateEl) appState.studentDate = dateEl.value;
+      if (nameEl && nameEl.value.trim()) {
+        nameEl.classList.remove(`field-input--error`);
+        const stNotice = document.getElementById(`student-notice`);
+        if (stNotice) stNotice.classList.add(`hidden`);
+      }
+      renderPrintSheet();
+      persistState();
+    }
+
+    function selectAnswer(questionId, optionIndex) {
+      if (appState.submitted) return;
+      appState.answers[questionId] = optionIndex;
+      resetTwoStepButtons();
+      clearNotice(`side-notice`);
+      renderAll();
+      persistState();
+    }
+
+    function setFilter(filterName) {
+      appState.activeFilter = filterName;
+      renderAll();
+      persistState();
+    }
+
+    function jumpToQuestion(questionId) {
+      if (appState.activeFilter !== `all`) {
+        appState.activeFilter = `all`;
+        renderAll();
+      }
+      const target = document.getElementById(`question-${questionId}`);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function clearNotice(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.textContent = ``;
+        el.className = `notice-strip hidden`;
+      }
+    }
+
+    function showNotice(id, message, tone) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = message;
+      el.className = `notice-strip ${tone ? `notice-strip--` + tone : ``}`;
+    }
+
+    function resetTwoStepButtons() {
+      const submitBtns = [
+        document.getElementById(`btn-submit-side`),
+        document.getElementById(`btn-submit-bottom`)
+      ];
+      for (let i = 0; i < submitBtns.length; i++) {
+        const b = submitBtns[i];
+        if (b && b.dataset.armed === `true`) {
+          b.dataset.armed = `false`;
+          const span = b.querySelector(`span`);
+          if (span) span.textContent = `Finalizar y corregir`;
+        }
+      }
+      const resetBtn = document.getElementById(`btn-reset-side`);
+      if (resetBtn && resetBtn.dataset.armed === `true`) {
+        resetBtn.dataset.armed = `false`;
+        const span = resetBtn.querySelector(`span`);
+        if (span) span.textContent = `Reiniciar cuestionario`;
+      }
+    }
+
+    function handleFinishAttempt(btn) {
+      if (appState.submitted) return;
+      const stats = computeStats();
+      const missing = QUESTIONS.length - stats.answeredCount;
+
+      if (missing > 0 && btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Confirmar corrección (${missing} sin marcar)`;
+        showNotice(
+          `side-notice`,
+          `Aún quedan ${missing} preguntas sin responder. Completa las pendientes o pulsa de nuevo «Confirmar corrección» para evaluar igualmente.`,
+          `warn`
+        );
+        return;
+      }
+
+      if (btn) btn.dataset.armed = `false`;
+      appState.submitted = true;
+      appState.submittedAt = new Date().toLocaleString(`es-ES`);
+      appState.activeFilter = `all`;
+      clearNotice(`side-notice`);
+      renderAll();
+      persistState();
+
+      const resultsPanel = document.getElementById(`results-panel`);
+      if (resultsPanel) {
+        resultsPanel.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function handleResetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Pulsa otra vez para reiniciar`;
+        showNotice(
+          `side-notice`,
+          `Se borrarán las respuestas marcadas y el resultado actual. Pulsa de nuevo para confirmar el reinicio.`,
+          `warn`
+        );
+        return;
+      }
+
+      if (btn) {
+        btn.dataset.armed = `false`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Reiniciar cuestionario`;
+      }
+
+      appState.answers = {};
+      appState.submitted = false;
+      appState.submittedAt = ``;
+      appState.activeFilter = `all`;
+      clearNotice(`side-notice`);
+      clearNotice(`pdf-status-top`);
+      renderAll();
+      persistState();
+    }
+
+    function renderHeaderAndKpis(stats) {
+      const pill = document.getElementById(`header-status-pill`);
+      if (pill) {
+        if (appState.submitted) {
+          pill.textContent = `Corregido · ${stats.score10.toFixed(2).replace(`.`, `,`)} / 10`;
+          pill.className = stats.score10 >= 5 ? `tag-pill tag-pill--ok` : `tag-pill tag-pill--err`;
+        } else if (stats.answeredCount === QUESTIONS.length) {
+          pill.textContent = `Listo para corregir`;
+          pill.className = `tag-pill`;
+        } else {
+          pill.textContent = `En curso`;
+          pill.className = `tag-pill tag-pill--neutral`;
+        }
+      }
+
+      const kpiAnswered = document.getElementById(`kpi-answered`);
+      const kpiAnsweredHelper = document.getElementById(`kpi-answered-helper`);
+      const kpiPercent = document.getElementById(`kpi-percent`);
+      const kpiGrade = document.getElementById(`kpi-grade`);
+      const kpiGradeHelper = document.getElementById(`kpi-grade-helper`);
+      const kpiGradeTile = document.getElementById(`kpi-grade-tile`);
+      const kpiHits = document.getElementById(`kpi-hits`);
+      const kpiHitsHelper = document.getElementById(`kpi-hits-helper`);
+
+      if (kpiAnswered) kpiAnswered.textContent = `${stats.answeredCount} / ${QUESTIONS.length}`;
+      if (kpiAnsweredHelper) {
+        const pending = QUESTIONS.length - stats.answeredCount;
+        kpiAnsweredHelper.textContent = pending === 0
+          ? `Todas las preguntas marcadas`
+          : `${pending} ${pending === 1 ? `pregunta pendiente` : `preguntas pendientes`}`;
+      }
+      if (kpiPercent) kpiPercent.textContent = `${stats.percentAnswered} %`;
+
+      if (kpiGrade && kpiGradeHelper && kpiGradeTile) {
+        if (appState.submitted) {
+          kpiGrade.textContent = `${stats.score10.toFixed(2).replace(`.`, `,`)} / 10`;
+          kpiGradeHelper.textContent = `${stats.qualitative} (${stats.percentScore} %)`;
+          kpiGradeTile.className = stats.score10 >= 5 ? `kpi-tile kpi-tile--ok` : `kpi-tile kpi-tile--err`;
+        } else {
+          kpiGrade.textContent = `—`;
+          kpiGradeHelper.textContent = `Pendiente de corrección`;
+          kpiGradeTile.className = `kpi-tile`;
+        }
+      }
+
+      if (kpiHits && kpiHitsHelper) {
+        if (appState.submitted) {
+          kpiHits.textContent = `${stats.correctCount} / ${stats.wrongCount}`;
+          kpiHitsHelper.textContent = stats.blankCount > 0
+            ? `${stats.blankCount} en blanco`
+            : `Sin respuestas en blanco`;
+        } else {
+          kpiHits.textContent = `—`;
+          kpiHitsHelper.textContent = `Visible tras finalizar`;
+        }
+      }
+    }
+
+    function renderSidePanel(stats) {
+      const sideLabel = document.getElementById(`side-progress-label`);
+      const sideBar = document.getElementById(`side-progress-bar`);
+      const navGrid = document.getElementById(`nav-grid`);
+      const btnSubmitSide = document.getElementById(`btn-submit-side`);
+      const btnSubmitBottom = document.getElementById(`btn-submit-bottom`);
+      const btnPdfSide = document.getElementById(`btn-pdf-side`);
+      const btnPrintSide = document.getElementById(`btn-print-side`);
+      const btnPdfBottom = document.getElementById(`btn-pdf-bottom`);
+      const legendOk = document.getElementById(`legend-graded-ok`);
+      const legendErr = document.getElementById(`legend-graded-err`);
+      const bottomTitle = document.getElementById(`bottom-status-title`);
+      const bottomDesc = document.getElementById(`bottom-status-desc`);
+
+      if (sideLabel) sideLabel.textContent = `${stats.answeredCount} / ${QUESTIONS.length}`;
+      if (sideBar) sideBar.style.width = `${stats.percentAnswered}%`;
+
+      if (navGrid) {
+        let html = ``;
+        for (let i = 0; i < QUESTIONS.length; i++) {
+          const q = QUESTIONS[i];
+          const chosen = appState.answers[q.id];
+          let cls = `nav-cell`;
+          let stateText = `pendiente`;
+          if (appState.submitted) {
+            if (chosen === q.correct) {
+              cls += ` nav-cell--correct`;
+              stateText = `correcta`;
+            } else {
+              cls += ` nav-cell--wrong`;
+              stateText = `incorrecta o en blanco`;
+            }
+          } else if (chosen !== undefined && chosen !== null) {
+            cls += ` nav-cell--answered`;
+            stateText = `respondida`;
+          }
+          const numStr = String(q.id).padStart(2, `0`);
+          html += `<button type="button" class="${cls}" onclick="jumpToQuestion(${q.id})" aria-label="Ir a pregunta ${q.id}: ${stateText}">${numStr}</button>`;
+        }
+        navGrid.innerHTML = html;
+      }
+
+      if (btnSubmitSide) btnSubmitSide.disabled = appState.submitted;
+      if (btnSubmitBottom) {
+        if (appState.submitted) btnSubmitBottom.classList.add(`hidden`);
+        else btnSubmitBottom.classList.remove(`hidden`);
+      }
+      if (btnPdfBottom) {
+        if (appState.submitted) btnPdfBottom.classList.remove(`hidden`);
+        else btnPdfBottom.classList.add(`hidden`);
+      }
+      if (btnPdfSide) btnPdfSide.disabled = !appState.submitted;
+      if (btnPrintSide) btnPrintSide.disabled = !appState.submitted;
+
+      if (legendOk && legendErr) {
+        if (appState.submitted) {
+          legendOk.classList.remove(`hidden`);
+          legendErr.classList.remove(`hidden`);
+        } else {
+          legendOk.classList.add(`hidden`);
+          legendErr.classList.add(`hidden`);
+        }
+      }
+
+      if (bottomTitle && bottomDesc) {
+        if (appState.submitted) {
+          bottomTitle.textContent = `Cuestionario corregido: ${stats.correctCount} aciertos de ${QUESTIONS.length} (${stats.score10.toFixed(2).replace(`.`, `,`)} / 10).`;
+          bottomDesc.textContent = `Ya puedes generar y descargar tu documento PDF listo para enviar.`;
+        } else if (stats.answeredCount === QUESTIONS.length) {
+          bottomTitle.textContent = `Has respondido las 15 preguntas.`;
+          bottomDesc.textContent = `Pulsa en «Finalizar y corregir» para revisar la corrección y generar el PDF.`;
+        } else {
+          bottomTitle.textContent = `Progreso actual: ${stats.answeredCount} de 15 preguntas marcadas.`;
+          bottomDesc.textContent = `Pulsa en «Finalizar y corregir» cuando termines para obtener tu nota y descargar el PDF.`;
+        }
+      }
+    }
+
+    function renderResultsPanel(stats) {
+      const panel = document.getElementById(`results-panel`);
+      const scoreEl = document.getElementById(`results-score-big`);
+      const qualEl = document.getElementById(`results-qualitative`);
+      const tbody = document.getElementById(`breakdown-tbody`);
+
+      if (!panel) return;
+      if (!appState.submitted) {
+        panel.classList.add(`hidden`);
+        return;
+      }
+
+      panel.classList.remove(`hidden`);
+      panel.className = stats.score10 >= 5 ? `results-panel results-panel--ok` : `results-panel results-panel--warn`;
+
+      if (scoreEl) scoreEl.textContent = `${stats.score10.toFixed(2).replace(`.`, `,`)} / 10`;
+      if (qualEl) {
+        qualEl.textContent = `${stats.qualitative} · ${stats.correctCount} aciertos · ${stats.wrongCount} fallos · ${stats.blankCount} en blanco`;
+      }
+
+      if (tbody) {
+        const blocks = computeBlockBreakdown();
+        let rowsHtml = ``;
+        for (let i = 0; i < blocks.length; i++) {
+          const b = blocks[i];
+          const pct = Math.round((b.correct / b.total) * 100);
+          const qRange = b.ids.map(function(n) { return `P${n}`; }).join(`, `);
+          rowsHtml += `
+            <tr>
+              <td>${escapeHtml(b.name)}</td>
+              <td><span class="mono-label">${escapeHtml(qRange)}</span></td>
+              <td class="num">${b.correct} / ${b.total}</td>
+              <td class="num">${pct} %</td>
+            </tr>
+          `;
+        }
+        tbody.innerHTML = rowsHtml;
+      }
+    }
+
+    function renderTabs(stats) {
+      const countAll = document.getElementById(`count-all`);
+      const countUnanswered = document.getElementById(`count-unanswered`);
+      const countWrong = document.getElementById(`count-wrong`);
+      const tabAll = document.getElementById(`tab-all`);
+      const tabUnanswered = document.getElementById(`tab-unanswered`);
+      const tabWrong = document.getElementById(`tab-wrong`);
+
+      if (countAll) countAll.textContent = String(QUESTIONS.length);
+      if (countUnanswered) countUnanswered.textContent = String(QUESTIONS.length - stats.answeredCount);
+      if (countWrong) countWrong.textContent = String(stats.wrongCount + stats.blankCount);
+
+      if (tabWrong) {
+        if (appState.submitted) tabWrong.classList.remove(`hidden`);
+        else tabWrong.classList.add(`hidden`);
+      }
+
+      if (tabAll) tabAll.setAttribute(`aria-selected`, String(appState.activeFilter === `all`));
+      if (tabUnanswered) tabUnanswered.setAttribute(`aria-selected`, String(appState.activeFilter === `unanswered`));
+      if (tabWrong) tabWrong.setAttribute(`aria-selected`, String(appState.activeFilter === `wrong`));
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`questions-container`);
+      if (!container) return;
+
+      const filtered = [];
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const q = QUESTIONS[i];
+        const chosen = appState.answers[q.id];
+        if (appState.activeFilter === `unanswered` && chosen !== undefined && chosen !== null) continue;
+        if (appState.activeFilter === `wrong` && appState.submitted && chosen === q.correct) continue;
+        filtered.push(q);
+      }
+
+      if (filtered.length === 0) {
+        const msg = appState.activeFilter === `unanswered`
+          ? `No queda ninguna pregunta sin responder.`
+          : `No tienes ningún fallo ni preguntas en blanco.`;
+        const sub = appState.activeFilter === `unanswered`
+          ? `Ya has marcado todas las preguntas del cuestionario. Puedes volver a la vista completa o finalizar para corregir.`
+          : `Has respondido correctamente las 15 preguntas del Tema 10.`;
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3 class="section-heading">${escapeHtml(msg)}</h3>
+            <p class="doc-subtitle">${escapeHtml(sub)}</p>
+            <div>
+              <button type="button" class="btn btn--secondary btn--compact" onclick="setFilter('all')">
+                <span>Ver las 15 preguntas</span>
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      let html = ``;
+      for (let i = 0; i < filtered.length; i++) {
+        const q = filtered[i];
+        const chosen = appState.answers[q.id];
+        const isAnswered = chosen !== undefined && chosen !== null;
+        const isCorrect = appState.submitted && chosen === q.correct;
+        const isWrong = appState.submitted && chosen !== q.correct;
+
+        let blockCls = `question-block`;
+        if (appState.submitted) {
+          blockCls += isCorrect ? ` question-block--correct` : ` question-block--wrong`;
+        } else if (isAnswered) {
+          blockCls += ` question-block--answered`;
+        }
+
+        let statusTag = `<span class="tag-pill tag-pill--neutral">Pendiente</span>`;
+        if (appState.submitted) {
+          if (isCorrect) {
+            statusTag = `<span class="tag-pill tag-pill--ok">Correcta</span>`;
+          } else if (isAnswered) {
+            statusTag = `<span class="tag-pill tag-pill--err">Incorrecta</span>`;
+          } else {
+            statusTag = `<span class="tag-pill tag-pill--warn">Sin responder</span>`;
+          }
+        } else if (isAnswered) {
+          statusTag = `<span class="tag-pill">Marcada: ${LETTERS[chosen]}</span>`;
+        }
+
+        const numLabel = String(q.id).padStart(2, `0`);
+        let optionsHtml = ``;
+        for (let optIdx = 0; optIdx < q.options.length; optIdx++) {
+          const isSelected = chosen === optIdx;
+          const isOptCorrect = appState.submitted && optIdx === q.correct;
+          const isOptWrong = appState.submitted && isSelected && optIdx !== q.correct;
+
+          let optCls = `option-card`;
+          if (appState.submitted) optCls += ` option-card--disabled`;
+          if (isOptCorrect) optCls += ` option-card--correct`;
+          else if (isOptWrong) optCls += ` option-card--wrong`;
+          else if (isSelected) optCls += ` option-card--selected`;
+
+          let stateLabel = ``;
+          if (isOptCorrect) {
+            stateLabel = `<span class="option-state-tag option-state-tag--ok">Válida</span>`;
+          } else if (isOptWrong) {
+            stateLabel = `<span class="option-state-tag option-state-tag--err">Tu elección</span>`;
+          }
+
+          optionsHtml += `
+            <label class="${optCls}" for="q-${q.id}-opt-${optIdx}">
+              <input
+                class="option-radio"
+                type="radio"
+                name="question-${q.id}"
+                id="q-${q.id}-opt-${optIdx}"
+                value="${optIdx}"
+                ${isSelected ? `checked` : ``}
+                ${appState.submitted ? `disabled` : ``}
+                onchange="selectAnswer(${q.id}, ${optIdx})"
+              >
+              <span class="option-text">
+                <span class="option-letter">${LETTERS[optIdx]})</span>
+                <span>${escapeHtml(q.options[optIdx])}</span>
+              </span>
+              ${stateLabel}
+            </label>
+          `;
+        }
+
+        let explanationHtml = ``;
+        if (appState.submitted) {
+          const expCls = isCorrect ? `explanation-box explanation-box--ok` : `explanation-box explanation-box--err`;
+          const prefix = isCorrect
+            ? `Correcto`
+            : `Respuesta válida: ${LETTERS[q.correct]})`;
+          explanationHtml = `
+            <div class="${expCls}">
+              <strong>${escapeHtml(prefix)}</strong>
+              <span>${escapeHtml(q.explanation)}</span>
+            </div>
+          `;
+        }
+
+        html += `
+          <article class="${blockCls}" id="question-${q.id}" aria-labelledby="q-title-${q.id}">
+            <div class="question-meta">
+              <div class="question-num-group">
+                <span class="question-num">PREGUNTA ${numLabel} / 15</span>
+                <span class="mono-label">${escapeHtml(q.block)}</span>
+              </div>
+              ${statusTag}
+            </div>
+            <h3 class="question-prompt" id="q-title-${q.id}">${escapeHtml(q.prompt)}</h3>
+            <div class="options-grid" role="radiogroup" aria-labelledby="q-title-${q.id}">
+              ${optionsHtml}
+            </div>
+            ${explanationHtml}
+          </article>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderPrintSheet() {
+      const sheet = document.getElementById(`print-sheet`);
+      if (!sheet) return;
+      const stats = computeStats();
+      const sName = appState.studentName.trim() || `No especificado`;
+      const sGroup = appState.studentGroup.trim() || `No especificado`;
+      const sDate = appState.studentDate || getTodayIsoDate();
+
+      let itemsHtml = ``;
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const q = QUESTIONS[i];
+        const chosen = appState.answers[q.id];
+        const hasAns = chosen !== undefined && chosen !== null;
+        const isOk = hasAns && chosen === q.correct;
+
+        let statusClass = `print-status-blank`;
+        let statusText = `SIN RESPONDER`;
+        if (isOk) {
+          statusClass = `print-status-ok`;
+          statusText = `CORRECTA`;
+        } else if (hasAns) {
+          statusClass = `print-status-err`;
+          statusText = `INCORRECTA`;
+        }
+
+        const chosenText = hasAns ? `${LETTERS[chosen]}) ${q.options[chosen]}` : `Sin responder`;
+        const validText = `${LETTERS[q.correct]}) ${q.options[q.correct]}`;
+
+        itemsHtml += `
+          <div class="print-q-item">
+            <div class="print-q-head">
+              <span>${q.id}. ${escapeHtml(q.prompt)}</span>
+              <span class="${statusClass}">[${statusText}]</span>
+            </div>
+            <div class="print-ans-line"><strong>Tu respuesta:</strong> ${escapeHtml(chosenText)}</div>
+            <div class="print-ans-line"><strong>Respuesta correcta:</strong> ${escapeHtml(validText)}</div>
+            <div class="print-just"><strong>Justificación:</strong> ${escapeHtml(q.explanation)}</div>
+          </div>
+        `;
+      }
+
+      sheet.innerHTML = `
+        <div class="print-header">
+          <div class="print-kicker">Sistemas Informáticos · Tema 10: Direcciones de red · Hoja de resultados</div>
+          <h1 class="print-title">Cuestionario de repaso — Resultados del alumno/a</h1>
+        </div>
+        <div class="print-meta-grid">
+          <div><strong>Alumno/a:</strong> ${escapeHtml(sName)}</div>
+          <div><strong>Grupo / Curso:</strong> ${escapeHtml(sGroup)}</div>
+          <div><strong>Fecha:</strong> ${escapeHtml(sDate)}</div>
+          <div><strong>Corrección:</strong> ${escapeHtml(appState.submittedAt || new Date().toLocaleString(`es-ES`))}</div>
+        </div>
+        <div class="print-score-box">
+          <div>
+            <div><strong>Resumen de evaluación</strong></div>
+            <div>Aciertos: ${stats.correctCount} / ${QUESTIONS.length} · Fallos: ${stats.wrongCount} · En blanco: ${stats.blankCount} · Porcentaje: ${stats.percentScore} %</div>
+          </div>
+          <div class="print-score-main">${stats.score10.toFixed(2).replace(`.`, `,`)} / 10 (${escapeHtml(stats.qualitative)})</div>
+        </div>
+        <div>${itemsHtml}</div>
+      `;
+    }
+
+    function renderAll() {
+      const stats = computeStats();
+      renderHeaderAndKpis(stats);
+      renderSidePanel(stats);
+      renderResultsPanel(stats);
+      renderTabs(stats);
+      renderQuestions();
+      renderPrintSheet();
+    }
+
+    /* ---------------- Pure JS PDF 1.4 Generator (WinAnsiEncoding) ---------------- */
+
+    const WIN_ANSI_MAP = {
+      8364: 0x80, // €
+      8218: 0x82, // ‚
+      8222: 0x84, // „
+      8230: 0x85, // …
+      8216: 0x91, // ‘
+      8217: 0x92, // ’
+      8220: 0x93, // “
+      8221: 0x94, // ”
+      8226: 0x95, // •
+      8211: 0x96, // –
+      8212: 0x97  // —
+    };
+
+    function encodeWinAnsiPdfLiteral(text) {
+      const str = String(text || ``);
+      const bytes = [0x28]; // '('
+      for (let i = 0; i < str.length; i++) {
+        const code = str.charCodeAt(i);
+        let b = 0x3F; // '?'
+        if (code >= 0x20 && code <= 0x7E) {
+          b = code;
+        } else if (code >= 0xA0 && code <= 0xFF) {
+          b = code;
+        } else if (WIN_ANSI_MAP[code] !== undefined) {
+          b = WIN_ANSI_MAP[code];
+        } else if (code === 0x2192 || code === 0x2194) {
+          // arrows -> ASCII equivalent
+          b = code === 0x2192 ? 0x3E : 0x2D;
+        }
+        if (b === 0x28 || b === 0x29 || b === 0x5C) {
+          bytes.push(0x5C); // escape \, (, )
+        }
+        bytes.push(b);
+      }
+      bytes.push(0x29); // ')'
+      return bytes;
+    }
+
+    function asciiBytes(str) {
+      const out = new Uint8Array(str.length);
+      for (let i = 0; i < str.length; i++) {
+        out[i] = str.charCodeAt(i) & 0x7F;
+      }
+      return out;
+    }
+
+    function concatUint8Arrays(chunks) {
+      let total = 0;
+      for (let i = 0; i < chunks.length; i++) total += chunks[i].length;
+      const result = new Uint8Array(total);
+      let offset = 0;
+      for (let i = 0; i < chunks.length; i++) {
+        result.set(chunks[i], offset);
+        offset += chunks[i].length;
+      }
+      return result;
+    }
+
+    function wrapPdfText(text, maxChars) {
+      const words = String(text || ``).split(/\s+/);
+      const lines = [];
+      let current = ``;
+      for (let i = 0; i < words.length; i++) {
+        let w = words[i];
+        if (!w) continue;
+        while (w.length > maxChars) {
+          if (current) {
+            lines.push(current);
+            current = ``;
+          }
+          lines.push(w.slice(0, maxChars));
+          w = w.slice(maxChars);
+        }
+        if (!current) {
+          current = w;
+        } else if (current.length + 1 + w.length <= maxChars) {
+          current += ` ` + w;
+        } else {
+          lines.push(current);
+          current = w;
+        }
+      }
+      if (current) lines.push(current);
+      return lines.length ? lines : [``];
+    }
+
+    function buildPdfBytes() {
+      const stats = computeStats();
+      const blocks = computeBlockBreakdown();
+      const sName = appState.studentName.trim() || `No especificado`;
+      const sGroup = appState.studentGroup.trim() || `No especificado`;
+      const sDate = appState.studentDate || getTodayIsoDate();
+      const emitted = appState.submittedAt || new Date().toLocaleString(`es-ES`);
+
+      const pageWidth = 595.28;
+      const pageHeight = 841.89;
+      const marginL = 44;
+      const marginR = 44;
+      const usableW = pageWidth - marginL - marginR;
+      const bottomLimit = 52;
+
+      const pages = [];
+      let pageOps = [];
+      let y = pageHeight - 44;
+
+      function pushAscii(cmd) {
+        pageOps.push(asciiBytes(cmd + `\n`));
+      }
+
+      function drawText(x, yPos, fontRef, size, rgb, text) {
+        pushAscii(`BT`);
+        pushAscii(`/${fontRef} ${size} Tf`);
+        pushAscii(`${rgb[0]} ${rgb[1]} ${rgb[2]} rg`);
+        pushAscii(`1 0 0 1 ${x.toFixed(2)} ${yPos.toFixed(2)} Tm`);
+        pageOps.push(new Uint8Array(encodeWinAnsiPdfLiteral(text)));
+        pushAscii(` Tj`);
+        pushAscii(`ET`);
+      }
+
+      function drawRule(x1, yPos, x2, widthPt, rgb) {
+        pushAscii(`q`);
+        pushAscii(`${widthPt} w`);
+        pushAscii(`${rgb[0]} ${rgb[1]} ${rgb[2]} RG`);
+        pushAscii(`${x1.toFixed(2)} ${yPos.toFixed(2)} m ${x2.toFixed(2)} ${yPos.toFixed(2)} l S`);
+        pushAscii(`Q`);
+      }
+
+      function drawFillRect(x, yBottom, w, h, rgb) {
+        pushAscii(`q`);
+        pushAscii(`${rgb[0]} ${rgb[1]} ${rgb[2]} rg`);
+        pushAscii(`${x.toFixed(2)} ${yBottom.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f`);
+        pushAscii(`Q`);
+      }
+
+      function startNewPage() {
+        if (pageOps.length > 0) {
+          pages.push(pageOps);
+        }
+        pageOps = [];
+        y = pageHeight - 44;
+        drawText(marginL, y, `F3`, 8, [0.32, 0.32, 0.32], `SISTEMAS INFORMATICOS · TEMA 10: DIRECCIONES DE RED`);
+        drawText(pageWidth - marginR - 140, y, `F3`, 8, [0.32, 0.32, 0.32], sName.slice(0, 26));
+        y -= 8;
+        drawRule(marginL, y, pageWidth - marginR, 0.8, [0.88, 0.88, 0.88]);
+        y -= 18;
+      }
+
+      function ensureSpace(neededHeight) {
+        if (y - neededHeight < bottomLimit) {
+          startNewPage();
+        }
+      }
+
+      const COL_INK = [0.086, 0.086, 0.086];
+      const COL_MUTED = [0.322, 0.322, 0.322];
+      const COL_BLUE = [0.059, 0.384, 0.996];
+      const COL_GREEN = [0.098, 0.502, 0.220];
+      const COL_RED = [0.855, 0.118, 0.157];
+      const COL_GRAY_BG = [0.957, 0.957, 0.957];
+      const COL_RULE = [0.878, 0.878, 0.878];
+
+      // Page 1 header
+      drawText(marginL, y, `F4`, 9, COL_BLUE, `SISTEMAS INFORMATICOS · EVALUACION DE REPASO`);
+      y -= 20;
+      drawText(marginL, y, `F2`, 17, COL_INK, `Tema 10: Direcciones de red — Hoja de respuestas y resultados`);
+      y -= 10;
+      drawRule(marginL, y, pageWidth - marginR, 2.0, COL_BLUE);
+      y -= 16;
+
+      // Student metadata box
+      drawFillRect(marginL, y - 50, usableW, 56, COL_GRAY_BG);
+      drawText(marginL + 10, y - 12, `F2`, 9.5, COL_INK, `Alumno/a:`);
+      drawText(marginL + 68, y - 12, `F1`, 9.5, COL_INK, sName);
+      drawText(marginL + 300, y - 12, `F2`, 9.5, COL_INK, `Fecha:`);
+      drawText(marginL + 340, y - 12, `F1`, 9.5, COL_INK, sDate);
+      drawText(marginL + 10, y - 30, `F2`, 9.5, COL_INK, `Grupo / Curso:`);
+      drawText(marginL + 84, y - 30, `F1`, 9.5, COL_INK, sGroup);
+      drawText(marginL + 300, y - 30, `F2`, 9.5, COL_INK, `Correccion:`);
+      drawText(marginL + 362, y - 30, `F1`, 9, COL_MUTED, emitted);
+      y -= 64;
+
+      // Score summary box
+      const scoreRgb = stats.score10 >= 5 ? COL_GREEN : COL_RED;
+      drawFillRect(marginL, y - 46, usableW, 52, COL_GRAY_BG);
+      drawFillRect(marginL, y - 46, 3.5, 52, scoreRgb);
+      drawText(marginL + 12, y - 14, `F2`, 10, COL_INK, `RESULTADO FINAL`);
+      drawText(
+        marginL + 12,
+        y - 33,
+        `F1`,
+        10,
+        COL_INK,
+        `Aciertos: ${stats.correctCount}/15  ·  Fallos: ${stats.wrongCount}  ·  En blanco: ${stats.blankCount}  ·  Rendimiento: ${stats.percentScore}%`
+      );
+      drawText(
+        pageWidth - marginR - 145,
+        y - 18,
+        `F4`,
+        15,
+        scoreRgb,
+        `${stats.score10.toFixed(2).replace(`.`, `,`)} / 10`
+      );
+      drawText(pageWidth - marginR - 145, y - 34, `F2`, 9.5, scoreRgb, stats.qualitative);
+      y -= 64;
+
+      // Thematic breakdown
+      drawText(marginL, y, `F2`, 10.5, COL_INK, `Desglose por bloques tematicos`);
+      y -= 14;
+      for (let i = 0; i < blocks.length; i++) {
+        const b = blocks[i];
+        const pct = Math.round((b.correct / b.total) * 100);
+        drawText(marginL + 4, y, `F1`, 9, COL_INK, b.name);
+        drawText(pageWidth - marginR - 95, y, `F3`, 9, COL_INK, `${b.correct}/${b.total} (${pct}%)`);
+        y -= 13;
+      }
+      y -= 6;
+      drawRule(marginL, y, pageWidth - marginR, 1.0, COL_INK);
+      y -= 18;
+
+      // All 15 questions
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const q = QUESTIONS[i];
+        const chosen = appState.answers[q.id];
+        const hasAns = chosen !== undefined && chosen !== null;
+        const isOk = hasAns && chosen === q.correct;
+
+        const qLines = wrapPdfText(`${q.id}. ${q.prompt}`, 82);
+        const chosenLine = hasAns
+          ? `Tu respuesta: ${LETTERS[chosen]}) ${q.options[chosen]}`
+          : `Tu respuesta: Sin responder`;
+        const chosenLines = wrapPdfText(chosenLine, 92);
+        const validLines = wrapPdfText(`Respuesta correcta: ${LETTERS[q.correct]}) ${q.options[q.correct]}`, 92);
+        const expLines = wrapPdfText(`Justificacion: ${q.explanation}`, 96);
+
+        const blockHeight =
+          16 +
+          qLines.length * 12 +
+          chosenLines.length * 11 +
+          validLines.length * 11 +
+          expLines.length * 10.5 +
+          14;
+
+        ensureSpace(blockHeight);
+
+        const statusText = isOk ? `[CORRECTA]` : (hasAns ? `[INCORRECTA]` : `[SIN RESPONDER]`);
+        const statusColor = isOk ? COL_GREEN : (hasAns ? COL_RED : COL_MUTED);
+        drawText(marginL, y, `F3`, 8, COL_MUTED, q.block.toUpperCase());
+        drawText(pageWidth - marginR - 96, y, `F4`, 8.5, statusColor, statusText);
+        y -= 13;
+
+        for (let l = 0; l < qLines.length; l++) {
+          drawText(marginL, y, `F2`, 9.5, COL_INK, qLines[l]);
+          y -= 12;
+        }
+        for (let l = 0; l < chosenLines.length; l++) {
+          drawText(marginL + 8, y, `F1`, 9, isOk ? COL_GREEN : (hasAns ? COL_RED : COL_MUTED), chosenLines[l]);
+          y -= 11;
+        }
+        for (let l = 0; l < validLines.length; l++) {
+          drawText(marginL + 8, y, `F1`, 9, COL_INK, validLines[l]);
+          y -= 11;
+        }
+        for (let l = 0; l < expLines.length; l++) {
+          drawText(marginL + 8, y, `F1`, 8.5, COL_MUTED, expLines[l]);
+          y -= 10.5;
+        }
+        y -= 4;
+        drawRule(marginL, y, pageWidth - marginR, 0.5, COL_RULE);
+        y -= 12;
+      }
+
+      if (pageOps.length > 0) {
+        pages.push(pageOps);
+      }
+
+      // Add footer page numbers to every page
+      const totalPages = pages.length;
+      for (let p = 0; p < totalPages; p++) {
+        const footerOps = [];
+        footerOps.push(asciiBytes(`BT\n/F3 8 Tf\n0.32 0.32 0.32 rg\n1 0 0 1 ${marginL} 28 Tm\n`));
+        footerOps.push(new Uint8Array(encodeWinAnsiPdfLiteral(`Fuente: Sistemas Informaticos · Tema 10 (MEDAC)`)));
+        footerOps.push(asciiBytes(` Tj\nET\n`));
+        footerOps.push(asciiBytes(`BT\n/F3 8 Tf\n0.32 0.32 0.32 rg\n1 0 0 1 ${(pageWidth - marginR - 72).toFixed(2)} 28 Tm\n`));
+        footerOps.push(new Uint8Array(encodeWinAnsiPdfLiteral(`Pagina ${p + 1} de ${totalPages}`)));
+        footerOps.push(asciiBytes(` Tj\nET\n`));
+        pages[p] = pages[p].concat(footerOps);
+      }
+
+      // Assemble PDF 1.4 objects
+      const objects = [];
+      // 1: Catalog, 2: Pages, 3..6: Fonts
+      objects.push(asciiBytes(`<< /Type /Catalog /Pages 2 0 R >>`));
+      const pageObjIds = [];
+      const firstDynamicObj = 7;
+      for (let p = 0; p < totalPages; p++) {
+        pageObjIds.push(firstDynamicObj + p * 2 + 1);
+      }
+      const kidsRef = pageObjIds.map(function(id) { return `${id} 0 R`; }).join(` `);
+      objects.push(asciiBytes(`<< /Type /Pages /Kids [ ${kidsRef} ] /Count ${totalPages} >>`));
+      objects.push(asciiBytes(`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>`));
+      objects.push(asciiBytes(`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>`));
+      objects.push(asciiBytes(`<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>`));
+      objects.push(asciiBytes(`<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>`));
+
+      for (let p = 0; p < totalPages; p++) {
+        const streamBytes = concatUint8Arrays(pages[p]);
+        const streamObjId = firstDynamicObj + p * 2;
+        const streamBody = concatUint8Arrays([
+          asciiBytes(`<< /Length ${streamBytes.length} >>\nstream\n`),
+          streamBytes,
+          asciiBytes(`\nendstream`)
+        ]);
+        objects.push(streamBody);
+        const pageObj = asciiBytes(
+          `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageWidth} ${pageHeight}] ` +
+          `/Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> ` +
+          `/Contents ${streamObjId} 0 R >>`
+        );
+        objects.push(pageObj);
+      }
+
+      const chunks = [];
+      // PDF header + binary marker
+      chunks.push(new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2D, 0x31, 0x2E, 0x34, 0x0A, 0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+      let offset = chunks[0].length;
+      const offsets = [0];
+
+      for (let i = 0; i < objects.length; i++) {
+        offsets.push(offset);
+        const objHeader = asciiBytes(`${i + 1} 0 obj\n`);
+        const objFooter = asciiBytes(`\nendobj\n`);
+        chunks.push(objHeader);
+        chunks.push(objects[i]);
+        chunks.push(objFooter);
+        offset += objHeader.length + objects[i].length + objFooter.length;
+      }
+
+      const xrefOffset = offset;
+      let xrefStr = `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+      for (let i = 1; i < offsets.length; i++) {
+        xrefStr += String(offsets[i]).padStart(10, `0`) + ` 00000 n \n`;
+      }
+      xrefStr += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`;
+      chunks.push(asciiBytes(xrefStr));
+
+      return concatUint8Arrays(chunks);
+    }
+
+    function sanitizeFilenamePart(str) {
+      return String(str || `alumno`)
+        .normalize(`NFD`)
+        .replace(/[\u0300-\u036f]/g, ``)
+        .replace(/[^a-zA-Z0-9_-]+/g, `_`)
+        .replace(/^_+|_+$/g, ``) || `alumno`;
+    }
+
+    function generateAndDownloadPdf() {
+      if (!appState.submitted) {
+        showNotice(`side-notice`, `Primero debes pulsar «Finalizar y corregir» para generar el PDF con tus resultados.`, `warn`);
+        return;
+      }
+
+      const nameEl = document.getElementById(`student-name`);
+      if (nameEl && !nameEl.value.trim()) {
+        nameEl.classList.add(`field-input--error`);
+        showNotice(
+          `student-notice`,
+          `Recomendación: escribe tu nombre y apellidos antes de entregar el documento PDF al profesorado.`,
+          `warn`
+        );
+      }
+
+      try {
+        const pdfBytes = buildPdfBytes();
+        const blob = new Blob([pdfBytes], { type: `application/pdf` });
+        const url = URL.createObjectURL(blob);
+        const slugName = sanitizeFilenamePart(appState.studentName);
+        const fileName = `Tema10_DireccionesRed_${slugName}.pdf`;
+
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = fileName;
+        link.style.display = `none`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        setTimeout(function() {
+          URL.revokeObjectURL(url);
+        }, 5000);
+
+        showNotice(
+          `pdf-status-top`,
+          `Documento PDF generado (${fileName}). Si tu navegador o visor bloquea la descarga automática, utiliza «Imprimir / Guardar como PDF».`,
+          `ok`
+        );
+      } catch (err) {
+        showNotice(
+          `pdf-status-top`,
+          `No se pudo iniciar la descarga directa. Usa el botón «Imprimir / Guardar como PDF» para exportar el documento.`,
+          `err`
+        );
+      }
+    }
+
+    function printPdfReport() {
+      if (!appState.submitted) {
+        showNotice(`side-notice`, `Primero debes finalizar y corregir el cuestionario para imprimir el informe.`, `warn`);
+        return;
+      }
+      renderPrintSheet();
+      window.print();
+    }
+
+    async function initApp() {
+      const dateEl = document.getElementById(`student-date`);
+      const nameEl = document.getElementById(`student-name`);
+      const groupEl = document.getElementById(`student-group`);
+
+      appState.studentDate = getTodayIsoDate();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.studentName === `string`) appState.studentName = saved.studentName;
+            if (typeof saved.studentGroup === `string`) appState.studentGroup = saved.studentGroup;
+            if (typeof saved.studentDate === `string` && saved.studentDate) appState.studentDate = saved.studentDate;
+            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+            if (typeof saved.submitted === `boolean`) appState.submitted = saved.submitted;
+            if (typeof saved.submittedAt === `string`) appState.submittedAt = saved.submittedAt;
+            if (typeof saved.activeFilter === `string`) appState.activeFilter = saved.activeFilter;
+          }
+        }
+      } catch (err) {
+        // Fallback to clean initial state
+      }
+
+      if (nameEl) nameEl.value = appState.studentName;
+      if (groupEl) groupEl.value = appState.studentGroup;
+      if (dateEl) dateEl.value = appState.studentDate;
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
